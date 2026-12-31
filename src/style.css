@@ -1,0 +1,196 @@
+:root {
+  --bg: #05070f;
+  --text: #e8eeff;
+  --dim: #8fa0d0;
+  --line: #2b3d78;
+  --cyan: #4cc9f0;
+  --mint: #3dffaa;
+  --violet: #b48cff;
+  --amber: #ffd27a;
+  --red: #ff5c7a;
+  --accent: var(--cyan);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(520px 280px at 50% 18%, rgba(76, 201, 240, 0.16), transparent 70%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+.app {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: max(14px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  gap: 8px;
+}
+
+.top {
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.18em;
+  font-size: 11px;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 4px 0 6px;
+  font-size: 28px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+}
+
+.banner {
+  margin: 0 auto;
+  max-width: 28rem;
+  color: var(--amber);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.stage-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.orb-hit {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  width: min(78vw, 420px);
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: none;
+}
+
+.orb-hit:active {
+  cursor: grabbing;
+}
+
+#orb {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.state-label {
+  margin: 8px 0 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.state-why {
+  margin: 4px 0 0;
+  min-height: 1.4em;
+  color: var(--text);
+  font-size: 15px;
+  text-align: center;
+  max-width: 28rem;
+}
+
+.controls {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chip,
+.ask button {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: rgba(12, 18, 40, 0.9);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chip.is-on {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.ask {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.ask input {
+  border: 1px solid var(--line);
+  background: #0a1230;
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.ask input:focus,
+.chip:focus-visible,
+.ask button:focus-visible,
+.orb-hit:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.hint {
+  margin: 0;
+  text-align: center;
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (min-width: 900px) {
+  .orb-hit {
+    width: min(52vh, 460px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .ask button {
+    transition: none;
+  }
+}
