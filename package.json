@@ -1,0 +1,14 @@
+{
+  "name": "quinn-visual-orb",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Working visual brain and orb for Quinn. Preview only; not connected to live QuinnOS.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  }
+}
